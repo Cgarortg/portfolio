@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Servidor carlos — En desarrollo</title>
+  <meta name="description" content="Página temporal: Servidor carlos en desarrollo" />
+  <!-- Favicon simple (SVG data URL) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23121214'/%3E%3Ctext x='50' y='57' font-size='50' text-anchor='middle' fill='%23ffffff' font-family='Arial,%20Helvetica,%20sans-serif'%3Ec%3C/text%3E%3C/svg%3E" />
+  <style>
+    /* Reset minimal */
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      background: radial-gradient(1000px 600px at 10% 10%, rgba(80,70,140,0.18), transparent),
+                  linear-gradient(180deg, #0b0c10 0%, #060608 100%);
+      color: #e6e9ef;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+      padding:24px;
+      line-height:1.25;
+    }
+
+    /* Card / container */
+    .card{
+      width:100%;
+      max-width:880px;
+      padding:36px;
+      border-radius:18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      backdrop-filter: blur(6px);
+      text-align:center;
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    h1{
+      font-size: clamp(20px, 4.2vw, 36px);
+      margin-bottom:10px;
+      letter-spacing: -0.02em;
+      font-weight:700;
+    }
+
+    .subtitle{
+      font-size: clamp(14px, 2.2vw, 18px);
+      color: rgba(230,233,239,0.78);
+      margin-bottom:18px;
+    }
+
+    /* Animated ellipsis */
+    .dots{
+      display:inline-block;
+      font-weight:600;
+      font-size: clamp(16px, 2vw, 20px);
+      margin-left:6px;
+      vertical-align:middle;
+    }
+    .dots span{
+      display:inline-block;
+      width:6px;
+      height:6px;
+      margin:0 3px;
+      border-radius:50%;
+      background: #8ea0ff;
+      opacity:0.12;
+      transform: translateY(0);
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+    .dots span:nth-child(1){ animation-delay: 0s; }
+    .dots span:nth-child(2){ animation-delay: 0.15s; }
+    .dots span:nth-child(3){ animation-delay: 0.30s; }
+    @keyframes bounce{
+      0%,80%,100%{ transform: translateY(0); opacity:0.12; }
+      40%{ transform: translateY(-8px); opacity:1; }
+    }
+
+    /* Extra small note */
+    .note{
+      margin-top:18px;
+      font-size:13px;
+      color: rgba(230,233,239,0.55);
+    }
+
+    /* Make sure keyboard focus is visible for accessibility */
+    .skip-link{
+      position:absolute;
+      left: -999px;
+      top:auto;
+      width:1px;
+      height:1px;
+      overflow:hidden;
+    }
+    .skip-link:focus{
+      left:12px;
+      top:12px;
+      width:auto;
+      height:auto;
+      padding:8px 12px;
+      background:#fff;
+      color:#060608;
+      border-radius:6px;
+      text-decoration:none;
+      z-index:1000;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width:420px){
+      .card{ padding:22px; border-radius:12px; }
+      h1{ margin-bottom:8px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <main id="main" class="card" role="main" aria-labelledby="title">
+    <h1 id="title">Servidor carlos <span aria-hidden="true">—</span> <span style="color:#b9c5ff;font-weight:700">En desarrollo</span></h1>
+
+    <!-- aria-live para que las tecnologías de asistencia anuncien el estado dinámico -->
+    <p class="subtitle" aria-live="polite">Servidor en desarrollo<span class="dots" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span></p>
+  </main>
+
+  <!-- Pequeño script sólo para mejorar la experiencia (no necesario) -->
+  <script>
+    // Añade puntos de animación accesibles para lectores de pantalla
+    const subtitle = document.querySelector('.subtitle');
+    if (subtitle) {
+      // Texto alternativo útil para AT: "En desarrollo, cargando"
+      subtitle.setAttribute('aria-label', 'En desarrollo, cargando');
+    }
+  </script>
+</body>
+</html>
